@@ -1,7 +1,47 @@
 import { expect, test } from "@playwright/test";
-import { fixture, launch, sites } from "../integration/pages.mjs";
+import { fixture, launch, openPanel, sites } from "../integration/pages.mjs";
 
 for (const site of sites) {
+  test(`saved side is correct from the first visible frame without hovering ${site}`, async ({
+    browserName,
+  }, info) => {
+    expect(browserName).toBe("chromium");
+    const { page, context, f } = await launch(info.project.name);
+    try {
+      await context.route(/^https?:/, (r) =>
+        r.fulfill({ contentType: "text/html;charset=utf-8", body: fixture(site, 1, 3, 3) }),
+      );
+      await page.addInitScript(() => {
+        window.sides = [];
+        function sample() {
+          const el = document.querySelector('iframe[title="AutoCatalog"]');
+          if (el?.checkVisibility({ visibilityProperty: true, opacityProperty: true })) {
+            const side = el.getBoundingClientRect().left > innerWidth / 2 ? "right" : "left";
+            if (window.sides.at(-1) !== side) window.sides.push(side);
+          }
+          requestAnimationFrame(sample);
+        }
+        requestAnimationFrame(sample);
+      });
+      await page.goto(`${site}initial`);
+      await expect.poll(() => page.evaluate(() => window.sides)).toEqual(["left"]);
+      for (const side of ["right", "left"]) {
+        await openPanel(f);
+        await f.locator("#side").click();
+        await page.mouse.move(500, 400);
+        await page.keyboard.press("Escape");
+        await expect(f.locator("nav")).toBeHidden();
+        await page.reload();
+        await expect(f.locator(".tick")).toHaveCount(3);
+        await expect
+          .poll(() => page.evaluate(() => window.sides), { timeout: 1500 })
+          .toEqual([side]);
+        await expect(page.locator('iframe[title="AutoCatalog"]')).toHaveCSS(side, "8px");
+      }
+    } finally {
+      await context.close();
+    }
+  });
   test(`rail preview, jump and local records ${site}`, async ({ browserName }, info) => {
     expect(browserName).toBe("chromium");
     const { page, context, f } = await launch(info.project.name);

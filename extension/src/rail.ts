@@ -21,10 +21,11 @@ export function createRail(
     shown = -1,
     showTimer = 0,
     hideTimer = 0;
-  let right = false;
+  let right: boolean | undefined;
   let answersOnly = false;
   const mini = () => body.classList.contains("mini");
   function layout() {
+    if (right === undefined) return;
     const rect = peek.getBoundingClientRect();
     send({
       layout: true,
@@ -52,10 +53,10 @@ export function createRail(
     setSide(!right);
     void chrome.storage.local.set({ railRight: right }).catch(() => {});
   };
-  void chrome.storage.local
+  const savedSide = chrome.storage.local
     .get("railRight")
-    .then((state) => setSide(state.railRight === true))
-    .catch(() => layout());
+    .then((state) => state.railRight === true)
+    .catch(() => false);
 
   // Only update the small neighborhood of the cursor on long transcripts.
   let last = -1;
@@ -239,6 +240,10 @@ export function createRail(
       if (i < 0) return;
       if (type === "click") jump(i);
       else hover(i);
+    },
+    // Storage may resolve before the host supplies its message port.
+    attach() {
+      void savedSide.then((saved) => setSide(right ?? saved));
     },
     render,
     active,

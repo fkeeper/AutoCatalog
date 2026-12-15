@@ -264,6 +264,7 @@ function exportAll() {
 window.addEventListener("message", (event) => {
   if (channel || event.source !== parent || event.data !== "attach" || !event.ports[0]) return;
   channel = event.ports[0];
+  rail.attach();
   channel.onmessage = ({ data }) => {
     if (!object(data)) return;
     if (typeof data.detail === "string" && typeof data.text === "string") {

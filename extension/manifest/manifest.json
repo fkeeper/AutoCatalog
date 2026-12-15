@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AutoCatalog",
-  "version": "0.1.17",
+  "version": "0.1.18",
   "action": {
     "default_title": "AutoCatalog · 打开会话目录",
     "default_popup": "popup.html"

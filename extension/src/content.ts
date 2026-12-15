@@ -206,7 +206,8 @@ function mount() {
     "position:fixed;top:max(12vh,calc(50vh - 310px));height:min(620px,76vh);border:0;z-index:2147483646;color-scheme:normal;background:transparent;box-shadow:0 8px 38px #10263724;border-radius:16px;";
   // Limit style overrides to our own panel, even if the host hides embedded media.
   f.style.setProperty("display", "block", "important");
-  f.style.setProperty("visibility", "visible", "important");
+  // Keep the provisional frame out of view until its saved side is known.
+  f.style.setProperty("visibility", "hidden", "important");
   f.style.setProperty("opacity", "1", "important");
   layout(f, { mini: true });
   const panelUrl = chrome.runtime.getURL("panel.html");
@@ -237,6 +238,7 @@ function mount() {
       if (data.layout === true) {
         expanded = data.mini === false;
         layout(f, data);
+        f.style.setProperty("visibility", "visible", "important");
         if (data.mini === false && opening) {
           const box = f.getBoundingClientRect();
           opening(box.width > 48 && box.height > 0 && box.left < innerWidth && box.right > 0);
