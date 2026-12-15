@@ -1,0 +1,19 @@
+{
+  "catalog": {
+    "previewLength": 30,
+    "updateMs": 100,
+    "positionMs": 500
+  },
+  "history": {
+    "waitMs": 5000,
+    "maxStalls": 3,
+    "budgetMs": 60000
+  },
+  "transport": {
+    "version": 1,
+    "maxBytes": 262144
+  },
+  "storage": {
+    "timeoutMs": 2000
+  }
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "group": "catalog",
+    "key": "previewLength",
+    "value": 0
+  },
+  {
+    "group": "catalog",
+    "key": "positionMs",
+    "value": 1.5
+  },
+  {
+    "group": "history",
+    "key": "waitMs",
+    "value": -1
+  },
+  {
+    "group": "history",
+    "key": "maxStalls",
+    "value": 101
+  },
+  {
+    "group": "transport",
+    "key": "maxBytes",
+    "value": 262145
+  },
+  {
+    "group": "transport",
+    "key": "version",
+    "value": 2
+  },
+  {
+    "group": "storage",
+    "key": "timeoutMs",
+    "value": "2000"
+  },
+  {
+    "group": "storage",
+    "key": "title",
+    "value": "SECRET"
+  }
+]

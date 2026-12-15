@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>AutoCatalog</title>
+  <style>
+    :root { color-scheme: light dark }
+    body { margin: 0; padding: 18px; width: 270px; font: 14px/1.6 system-ui, sans-serif }
+    strong { font-size: 16px }
+    output { display:block; margin:10px 0 16px }
+    button { background:#08665a; color:white; border:0; border-radius:8px; padding:8px 15px; cursor:pointer; font: inherit }
+    button:disabled {opacity:.65}
+    button svg { display:block; pointer-events:none }
+  </style>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <strong>AutoCatalog</strong>
+  <output>正在连接当前页面…</output>
+  <button type="button" title="重新打开目录" aria-label="重新打开目录"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10a9 9 0 1 0-1 7M21 4v6h-6"/></svg></button>
+</body>
+</html>

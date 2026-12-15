@@ -1,0 +1,4 @@
+engineStrict: true
+storeDir: .cache/pnpm
+allowBuilds:
+  esbuild: true

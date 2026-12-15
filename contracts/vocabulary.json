@@ -1,0 +1,37 @@
+{
+  "platform": [
+    "chatgpt",
+    "gemini"
+  ],
+  "endpoint": [
+    "chrome",
+    "edge",
+    "windows"
+  ],
+  "module": [
+    "records",
+    "catalog",
+    "history",
+    "transport",
+    "export",
+    "adapter"
+  ],
+  "code": [
+    "UNSUPPORTED_VIEW",
+    "IDENTITY_UNVERIFIED",
+    "STRUCTURE_CHANGED",
+    "ACCESS_DENIED",
+    "SESSION_CHANGED",
+    "OBSERVER_LOST",
+    "STALE_EPOCH",
+    "AMBIGUOUS_TARGET",
+    "HISTORY_PARTIAL",
+    "CANCELLED",
+    "TARGET_UNAVAILABLE",
+    "STORE_UNAVAILABLE",
+    "REVISION_CONFLICT",
+    "VALIDATION_ERROR",
+    "EXPORT_FAILED",
+    "VERSION_UNSUPPORTED"
+  ]
+}

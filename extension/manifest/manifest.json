@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "AutoCatalog",
+  "version": "0.1.17",
+  "action": {
+    "default_title": "AutoCatalog · 打开会话目录",
+    "default_popup": "popup.html"
+  },
+  "description": "当前 AI 会话的两级目录",
+  "web_accessible_resources": [
+    {
+      "resources": ["panel.html"],
+      "matches": ["https://chatgpt.com/*", "https://gemini.google.com/*"]
+    }
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://gemini.google.com/*"],
+      "js": ["content.js"],
+      "all_frames": false
+    }
+  ],
+  "permissions": ["nativeMessaging", "storage"],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "commands": {
+    "toggle-panel": {
+      "suggested_key": {
+        "default": "Alt+Shift+O"
+      },
+      "description": "显示或收起会话目录"
+    }
+  }
+}

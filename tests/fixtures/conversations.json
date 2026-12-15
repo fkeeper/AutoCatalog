@@ -1,0 +1,108 @@
+{
+  "turns": [
+    {
+      "id": "u1",
+      "question": "如何准备数据？",
+      "revision": "a1",
+      "headings": [
+        "步骤",
+        "样例"
+      ]
+    },
+    {
+      "id": "u2",
+      "question": "只返回示例代码",
+      "revision": "a2",
+      "headings": []
+    },
+    {
+      "id": "u3",
+      "question": "如何验证？",
+      "revision": "a3",
+      "headings": [
+        "步骤"
+      ]
+    }
+  ],
+  "expected": {
+    "questions": 3,
+    "sections": [
+      2,
+      0,
+      1
+    ],
+    "sameHeadingParents": [
+      "u1",
+      "u3"
+    ]
+  },
+  "sizes": [
+    {
+      "turns": 0,
+      "sections": 0
+    },
+    {
+      "turns": 100,
+      "sections": 200
+    },
+    {
+      "turns": 120,
+      "sections": 240
+    },
+    {
+      "turns": 300,
+      "sections": 600
+    }
+  ],
+  "history": [
+    {
+      "start": 81,
+      "end": 120,
+      "count": 40,
+      "complete": false
+    },
+    {
+      "start": 61,
+      "end": 90,
+      "count": 60,
+      "complete": false
+    },
+    {
+      "start": 1,
+      "end": 40,
+      "count": 100,
+      "complete": false
+    },
+    {
+      "start": 41,
+      "end": 60,
+      "count": 120,
+      "complete": true
+    }
+  ],
+  "edges": {
+    "code": {
+      "source": "<pre><code># 注释</code></pre>",
+      "expected": []
+    },
+    "attachment": {
+      "source": "",
+      "expected": "附件提问 2"
+    },
+    "late": {
+      "incoming": 1,
+      "current": 3,
+      "accepted": false
+    },
+    "branch": {
+      "previous": "a1",
+      "next": "a4",
+      "keepOldSection": false
+    },
+    "recycled": {
+      "before": "u1",
+      "after": "u2",
+      "reuseTarget": false
+    }
+  }
+}

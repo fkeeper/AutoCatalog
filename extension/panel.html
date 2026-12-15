@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><link rel="stylesheet" href="panel.css"><title>AutoCatalog</title></head>
+<body class="mini">
+<header>
+  <button type="button" id="side"></button>
+  <button type="button" id="foldAll" disabled></button>
+  <button type="button" id="export"></button>
+  <button type="button" id="toggle"></button>
+</header>
+<section id="tools"><input id="search" type="search" placeholder="搜索提问或小节" aria-label="搜索目录"><button type="button" id="favorites" aria-pressed="false"></button></section>
+<nav aria-label="目录"></nav>
+<output id="notice"></output>
+<div id="sync"></div>
+<footer>
+  <button type="button" id="statusToggle" aria-controls="count sync notice where"></button>
+  <span id="count"></span>
+  <button type="button" id="load"></button>
+  <button type="button" id="top"></button>
+  <button type="button" id="bottom"></button>
+</footer>
+<dialog><form method="dialog"><label>自定义标题<input id="alias" maxlength="512" placeholder="留空恢复原标题"></label><button type="submit" value="cancel"></button><button type="submit" value="save"></button></form></dialog>
+<section id="rail" aria-label="会话导航"><div id="ticks"></div><span id="where"></span></section>
+<aside id="peek" hidden aria-label="本轮预览">
+<div class="line"><button type="button" id="pq"></button><button type="button" id="save" aria-label="收藏本轮"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5q0-2 2-2h8q2 0 2 2v16l-6-4-6 4Z"/></svg></button></div>
+<button type="button" id="snippet"><span id="excerpt"></span><span id="heading"></span></button>
+<div class="line"><small id="number"></small><button type="button" id="more"></button></div>
+</aside>
+<script src="panel.js"></script>
+</body></html>

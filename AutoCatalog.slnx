@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/windows/">
+    <Project Path="windows/AutoCatalog.Records/AutoCatalog.Records.csproj" />
+    <Project Path="windows/AutoCatalog.NativeHost/AutoCatalog.NativeHost.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AutoCatalog.Tests/AutoCatalog.Tests.csproj" />
+  </Folder>
+</Solution>

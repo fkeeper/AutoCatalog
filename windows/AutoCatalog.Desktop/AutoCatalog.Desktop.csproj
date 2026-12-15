@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../tests/integration/DesktopBenchmark.cs" Condition="'$(Configuration)' == 'Debug'" />
+    <Compile Include="../../tests/integration/DesktopSharing.cs" Condition="'$(Configuration)' == 'Debug'" />
+    <ProjectReference Include="../AutoCatalog.Records/AutoCatalog.Records.csproj" />
+  </ItemGroup>
+</Project>
